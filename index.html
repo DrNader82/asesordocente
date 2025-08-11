@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación: Asesor de Reactivos Clínicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-active {
+            border-bottom-color: #3b82f6;
+            color: #3b82f6;
+            font-weight: 600;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-active {
+            display: block;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .checklist-item span {
+            flex-grow: 1;
+        }
+        .checklist-item-icon {
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-blue-600">Asesor de Reactivos Clínicos</h1>
+            <p class="mt-2 text-lg text-gray-600">Potenciando la Calidad de la Evaluación en Medicina</p>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="mb-8 border-b border-gray-200">
+            <nav class="flex justify-center -mb-px space-x-6 md:space-x-8" aria-label="Tabs">
+                <button onclick="changeTab(event, 'objetivos')" class="tab-active whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Objetivos
+                </button>
+                <button onclick="changeTab(event, 'desarrollo')" class="text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Desarrollo
+                </button>
+                <button onclick="changeTab(event, 'funcionamiento')" class="text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm md:text-base">
+                    Cómo Funciona
+                </button>
+            </nav>
+        </div>
+
+        <!-- Content Sections -->
+        <main>
+            <!-- Objetivos Section -->
+            <section id="objetivos" class="content-section content-active fade-in">
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <div class="flex items-center justify-center bg-blue-100 rounded-full w-12 h-12 mb-4">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Estandarizar la Calidad</h3>
+                        <p class="text-gray-600 text-sm">Asegurar que todos los reactivos cumplan con los estándares metodológicos de CENEVAL y NBME.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <div class="flex items-center justify-center bg-blue-100 rounded-full w-12 h-12 mb-4">
+                           <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10m0-2a2 2 0 012-2h3.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V12m-13.414 1.414A2 2 0 112.586 11H6a2 2 0 012-2v1.5a2.5 2.5 0 01-5 0V11z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Mejorar la Evaluación</h3>
+                        <p class="text-gray-600 text-sm">Fomentar preguntas que midan el razonamiento clínico y la toma de decisiones, no solo la memoria.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <div class="flex items-center justify-center bg-blue-100 rounded-full w-12 h-12 mb-4">
+                           <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Retroalimentación Experta</h3>
+                        <p class="text-gray-600 text-sm">Proporcionar apoyo inmediato y basado en evidencia para perfeccionar los instrumentos de evaluación.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-gray-100">
+                        <div class="flex items-center justify-center bg-blue-100 rounded-full w-12 h-12 mb-4">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Optimizar el Proceso</h3>
+                        <p class="text-gray-600 text-sm">Agilizar la revisión de reactivos, permitiendo a los profesores enfocarse en la enseñanza y la mentoría.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Desarrollo Section -->
+            <section id="desarrollo" class="content-section fade-in">
+                 <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+                    <h2 class="text-2xl font-bold text-center mb-8">El Proceso de Creación</h2>
+                    <div class="relative">
+                        <!-- Timeline line -->
+                        <div class="absolute left-1/2 -translate-x-1/2 h-full border-l-2 border-dashed border-blue-300"></div>
+                        
+                        <!-- Timeline items -->
+                        <div class="grid md:grid-cols-2 gap-x-12 gap-y-10">
+                            <div class="text-right pr-8">
+                                <div class="bg-blue-600 text-white w-10 h-10 rounded-full inline-flex items-center justify-center font-bold mb-2">1</div>
+                                <h3 class="text-lg font-semibold mb-1">Fuente de Conocimiento Única</h3>
+                                <p class="text-gray-600">El Asesor se desarrolló utilizando exclusivamente el "Manual para la Generación de Reactivos", asegurando fidelidad a la fuente experta.</p>
+                            </div>
+                            <div></div>
+                            <div></div>
+                            <div class="text-left pl-8">
+                                <div class="bg-blue-600 text-white w-10 h-10 rounded-full inline-flex items-center justify-center font-bold mb-2">2</div>
+                                <h3 class="text-lg font-semibold mb-1">Extracción de Principios Clave</h3>
+                                <p class="text-gray-600">Se analizaron y extrajeron sistemáticamente todas las reglas, recomendaciones, ejemplos y contraejemplos del manual.</p>
+                            </div>
+                            <div class="text-right pr-8">
+                                <div class="bg-blue-600 text-white w-10 h-10 rounded-full inline-flex items-center justify-center font-bold mb-2">3</div>
+                                <h3 class="text-lg font-semibold mb-1">Definición de un Proceso Estructurado</h3>
+                                <p class="text-gray-600">Los lineamientos se tradujeron en un proceso de análisis sistemático de 3 pasos: Checklist, Retroalimentación y Sugerencia.</p>
+                            </div>
+                             <div></div>
+                             <div></div>
+                             <div class="text-left pl-8">
+                                <div class="bg-blue-600 text-white w-10 h-10 rounded-full inline-flex items-center justify-center font-bold mb-2">4</div>
+                                <h3 class="text-lg font-semibold mb-1">Programación de Instrucciones</h3>
+                                <p class="text-gray-600">Se programó el GPT con un conjunto de instrucciones estrictas que lo obligan a actuar como un asesor experto, siguiendo siempre la metodología.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Funcionamiento Section -->
+            <section id="funcionamiento" class="content-section fade-in">
+                <div class="text-center mb-10">
+                    <h2 class="text-2xl font-bold">Veámoslo en Acción: Un Ejemplo Práctico</h2>
+                    <p class="text-gray-600 mt-2">Simularemos el proceso de análisis de un reactivo con errores comunes.</p>
+                </div>
+
+                <div class="space-y-8">
+                    <!-- Input -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                        <h3 class="font-semibold text-xl mb-4 text-center">1. El Profesor Comparte un Reactivo</h3>
+                        <div class="bg-orange-50 p-4 rounded-lg border border-orange-200 text-sm">
+                            <p class="font-semibold text-gray-700">Reactivo con áreas de mejora:</p>
+                            <div class="mt-3 text-gray-800 space-y-2">
+                                <p>Masculino de 65 años de edad con antecedente de Diabetes Mellitus, que ingresa a urgencias refiriendo tos productiva, fiebre así como debilidad generalizada de 5 días de evolución, ingresando área de urgencias con los siguientes signos vitales, TA 110/85, FC 95, T. 38°C, FR 36 rpm. A la radiografía de tórax presenta infiltrado lobar basal izquierdo con presencia de broncograma aéreo.</p>
+                                <p class="font-semibold mt-3">¿Cuál de las siguientes fases patológicas no es característica de la neumonía lobar bacteriana?</p>
+                                <p>a) Hepatización gris</p>
+                                <p>b) Hepatización roja</p>
+                                <p>c) Edema</p>
+                                <p>d) Formación de granulomas</p>
+                            </div>
+                        </div>
+                        <div class="text-center mt-6">
+                            <button id="analizarBtn" class="bg-blue-600 text-white font-bold py-2 px-6 rounded-lg hover:bg-blue-700 transition-colors shadow-md">
+                                Analizar con el Asesor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div id="analisisResultado" class="hidden">
+                        <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                            <h3 class="font-semibold text-xl mb-4 text-center">2. El Asesor Entrega su Análisis</h3>
+                            
+                            <!-- Checklists -->
+                            <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                <div class="p-4 rounded-lg border bg-gray-50">
+                                    <h4 class="font-semibold text-gray-800 mb-3">➡️ Lista de Cotejo: Reactivo Bien Elaborado</h4>
+                                    <div class="checklist-item"><span class="checklist-item-icon">➡️</span><span>Base en Caso Clínico: El reactivo presenta un escenario clínico.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">❌</span><span>Nivel Cognitivo Superior: La pregunta evalúa el simple recuerdo (Nivel 1), no la aplicación o el análisis del caso.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">❌</span><span>Dependencia del Caso: La pregunta puede responderse sin leer el caso clínico.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">➡️</span><span>Unicidad de la Respuesta Correcta: Hay una sola respuesta correcta.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">➡️</span><span>Distractores Plausibles: Las opciones incorrectas son fases reales de la neumonía.</span></div>
+                                </div>
+                                <div class="p-4 rounded-lg border bg-gray-50">
+                                    <h4 class="font-semibold text-gray-800 mb-3">❌ Lista de Cotejo: Errores Comunes a Evitar</h4>
+                                    <div class="checklist-item"><span class="checklist-item-icon">❌</span><span>Ambigüedad en el Tallo: El caso clínico es superfluo ("window dressing"), ya que no se necesita para responder.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">❌</span><span>Uso de Negaciones: La pregunta usa un formato negativo ("...no es..."), lo cual está desaconsejado.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">➡️</span><span>Pistas Gramaticales: No hay pistas evidentes.</span></div>
+                                    <div class="checklist-item"><span class="checklist-item-icon">➡️</span><span>Opciones "Todas/Ninguna...": No se utilizan.</span></div>
+                                </div>
+                            </div>
+
+                            <!-- Retroalimentación y Sugerencias -->
+                            <div class="mb-6">
+                                <h4 class="font-semibold text-lg mb-3">Retroalimentación y Sugerencias de Mejora</h4>
+                                <div class="space-y-4 text-sm">
+                                    <div>
+                                        <p><strong class="text-red-600">❌ Error Detectado 1: Nivel cognitivo bajo y falta de dependencia del caso.</strong></p>
+                                        <p class="mt-1 text-gray-600"><strong class="text-gray-800">Principio del Manual:</strong> Los reactivos basados en casos deben evaluar la aplicación del conocimiento. La pregunta actual solo mide memorización, haciendo irrelevante el caso clínico.</p>
+                                    </div>
+                                    <div>
+                                        <p><strong class="text-red-600">❌ Error Detectado 2: Uso de formato de pregunta negativo.</strong></p>
+                                        <p class="mt-1 text-gray-600"><strong class="text-gray-800">Principio del Manual:</strong> Se debe evitar el uso de negaciones ("NO", "EXCEPTO"). Las preguntas deben formularse en positivo, reflejando el razonamiento clínico real.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Sugerencia -->
+                            <div>
+                                <h4 class="font-semibold text-lg mb-3">3. Versión Corregida Sugerida</h4>
+                                <div class="bg-green-50 p-4 rounded-lg border border-green-200 text-sm">
+                                    <p class="font-semibold text-gray-700">Reactivo Mejorado:</p>
+                                    <div class="mt-3 text-gray-800 space-y-2">
+                                        <p>Masculino de 65 años de edad con antecedente de Diabetes Mellitus, que ingresa a urgencias refiriendo tos productiva, fiebre así como debilidad generalizada de 5 días de evolución, ingresando área de urgencias con los siguientes signos vitales, TA 110/85, FC 95, T. 38°C, FR 36 rpm. A la radiografía de tórax presenta infiltrado lobar basal izquierdo con presencia de broncograma aéreo.</p>
+                                        <p class="font-semibold mt-3">Considerando el síndrome de consolidación pulmonar de este paciente, ¿qué hallazgo es más esperable a la exploración física del hemitórax afectado?</p>
+                                        <p>a) Matidez a la percusión y estertores crepitantes <span class="text-green-600 font-semibold">(Respuesta correcta)</span></p>
+                                        <p>b) Timpanismo a la percusión y sibilancias difusas</p>
+                                        <p>c) Frémito vocal disminuido y silencio auscultatorio</p>
+                                        <p>d) Roce pleural con murmullo vesicular conservado</p>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-green-200">
+                                        <h5 class="font-semibold text-gray-700">Justificación de la Mejora:</h5>
+                                        <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                            <li><strong class="text-gray-800">Evalúa Nivel Superior:</strong> El estudiante debe correlacionar los datos del caso (Rx, clínica) con los hallazgos físicos esperados.</li>
+                                            <li><strong class="text-gray-800">Depende del Caso:</strong> Es imposible responder sin analizar la viñeta.</li>
+                                            <li><strong class="text-gray-800">Formato Positivo:</strong> La pregunta es directa y afirmativa.</li>
+                                            <li><strong class="text-gray-800">Distractores Fuertes:</strong> Las opciones representan hallazgos de otras patologías torácicas comunes.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Set initial active tab
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('objetivos').style.display = 'block';
+        });
+
+        function changeTab(event, tabId) {
+            // Hide all content sections
+            const contentSections = document.querySelectorAll('.content-section');
+            contentSections.forEach(section => {
+                section.style.display = 'none';
+                section.classList.remove('content-active');
+            });
+
+            // Deactivate all tabs
+            const tabs = document.querySelectorAll('nav button');
+            tabs.forEach(tab => {
+                tab.classList.remove('tab-active');
+                tab.classList.add('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+            });
+
+            // Activate the selected tab and content
+            document.getElementById(tabId).style.display = 'block';
+            document.getElementById(tabId).classList.add('content-active');
+            
+            event.currentTarget.classList.add('tab-active');
+            event.currentTarget.classList.remove('text-gray-500', 'hover:text-gray-700', 'hover:border-gray-300');
+        }
+
+        // Functionality for the "Cómo Funciona" section
+        const analizarBtn = document.getElementById('analizarBtn');
+        const analisisResultado = document.getElementById('analisisResultado');
+
+        analizarBtn.addEventListener('click', () => {
+            analisisResultado.classList.remove('hidden');
+            analisisResultado.classList.add('fade-in');
+            analizarBtn.textContent = 'Análisis Completo';
+            analizarBtn.disabled = true;
+            analizarBtn.classList.add('bg-gray-400', 'cursor-not-allowed');
+            analizarBtn.classList.remove('bg-blue-600', 'hover:bg-blue-700');
+        });
+    </script>
+
+</body>
+</html>
